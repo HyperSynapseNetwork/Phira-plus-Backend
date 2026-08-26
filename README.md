@@ -27,6 +27,11 @@
 
 **PPB（Phira+ Backend）** 是 Phira+ 的统一后端，负责**身份（identity）、策略（policy）、控制（control）、社区（community）**四类数据。一句话数据所有权：**PMP 是多人游戏真相源，Phira API 是 Phira 世界数据源，PPB 只拥有身份/策略/控制/偏好/通知/审计** —— PPB 绝不直连 PMP PostgreSQL，绝不存储 Replay 内容，Phira 密码永不落盘、Phira token 永不进入前端。
 
+ [!WARNING]
+> 本项目使用了**AI**进行开发
+ [!WARNING]
+> 本项目正处于**早期开发阶段**，不建议在生产环境部署
+
 ### 核心特性
 
 - **统一认证（Auth）**：Phira 登录 → PPB JWT（`Secure+HttpOnly+SameSite=Lax` host-only cookie）→ Root 本地凭据（bcrypt，独立于 `users` 表）→ GitHub **绑定** OAuth（不建裸账号）→ 短期 `reauth_context` JWT（`X-Reauth-Token` 头，高危险 Action 二次鉴权）
