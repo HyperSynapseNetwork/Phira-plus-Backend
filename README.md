@@ -54,6 +54,7 @@
 | **对外 API** | [docs/api.md](docs/api.md)（当前接口导航；完整 REST 以已提交 OpenAPI 为准，Router/实时通道另有可执行 Surface Contract） |
 | **开发** | [docs/development.md](docs/development.md)（架构 / 模块布局 / 测试 / 数据模型） |
 | **历史计划** | [docs/history/PHASE_A_PLAN.md](docs/history/PHASE_A_PLAN.md)（Phase A 实施计划存档） |
+| **HSN Docs** | [Phira+ 三件套 · 后端文档](https://docs.phira.htadiy.com/services/phira-plus/backend.html)（概览、部署与参考；由本仓库 `docs/` 与 README 按 Release 同步生成） |
 
 ## 技术栈
 
