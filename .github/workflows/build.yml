@@ -30,6 +30,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Auto-patch only applies to pushes to main. On pull_request the
+          # checkout is a detached merge ref: committing and pushing there
+          # fails with "You are not currently on a branch" and used to skip
+          # every downstream job. Leave build_ref empty on non-main events so
+          # downstream checkouts fall back to the event's default ref/merge
+          # commit (actions/checkout default behaviour).
+          if [[ "${{ github.event_name }}" != "push" || "${{ github.ref }}" != "refs/heads/main" ]]; then
+            echo "auto-patch: event=${{ github.event_name }} ref=${{ github.ref }}; skipping commit/push (build_ref empty)"
+            echo "build_ref=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           FULL_VERSION=$(grep '^version = ' crates/ppb-server/Cargo.toml | sed 's/.*"\(.*\)"/\1/')
           MAJOR=$(echo "$FULL_VERSION" | cut -d. -f1)
           MINOR=$(echo "$FULL_VERSION" | cut -d. -f2)
